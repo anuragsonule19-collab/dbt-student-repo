@@ -1,0 +1,1 @@
+select * from {{source('staging_layer','bookings')}}
