@@ -1,9 +1,33 @@
+
+version: 2
+
 sources:
   - name: staging_layer
     database: AIRBNB
-    schema: staging
+    schema: STAGING
+
     tables:
-     - name: listings
-     - name: bookings
-     - name: hosts
-    
+      - name: listings
+      - name: bookings
+      - name: hosts
+        columns:
+          - name: host_id
+            data_tests:
+              - unique
+              - not_null
+      - name: employees
+      - name: DBT_EXECUTION_AUDIT
+
+      - name: RAW_CUSTOMER
+        description: "Raw customer data"
+
+        config:
+          loaded_at_field: LOAD_TIMESTAMP
+          freshness:
+            warn_after:
+              count: 1
+              period: hour
+            error_after:
+              count: 2
+              period: hour
+
